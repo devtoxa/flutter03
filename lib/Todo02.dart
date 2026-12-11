@@ -97,7 +97,7 @@ class _MyTodoState extends State<MyTodo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Todo 수정'), centerTitle: true),
+      appBar: AppBar(title: const Text('Todos'), centerTitle: true),
       body: _todos.isEmpty
           ? const Center(child: Text('우측 하단 + 버튼을 눌러 항목을 추가하세요'))
           : ListView.builder(
