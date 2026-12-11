@@ -56,6 +56,13 @@ class _MyTodo01State extends State<MyTodo01> {
     });
   }
 
+  // 중료시 컨트롤러 해제 (메모리 누수 방지 위해)
+  @override
+  void dispose() {
+    _textController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -74,6 +81,7 @@ class _MyTodo01State extends State<MyTodo01> {
                       hintText: 'Todo를 입력하세요',
                       border: OutlineInputBorder(),
                     ),
+                    onSubmitted: _addTodo,
                   ),
                 ),
                 const SizedBox(width: 8),
